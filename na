@@ -1,0 +1,42 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+struct HocSinh{
+    char ten[100];
+    double diem;
+    };
+typedef struct HocSinh HS; 
+struct HocSinh nhap(){
+    struct HocSinh a;
+    fgets(a.ten,sizeof(a.ten),stdin);
+    a.ten[strcspn(a.ten,"\n")] = '\0';
+    scanf("%lf",&a.diem);
+    return a;
+}
+void in(struct HocSinh a){
+    printf("%s %.2lf \n",a.ten,a.diem);
+}
+void nhap2(struct HocSinh *a){
+    fgets(a->ten,sizeof(a->ten),stdin);
+    a->ten[strcspn(a->ten,"\n")] = '\0'; // thay ptu \n --> 0//
+    scanf("%lf",&a->diem);
+    getchar();
+}
+int main() {
+    // Write C code her
+    int *b = (int*)malloc(1000*sizeof(int));
+    int *c = (int*)calloc(1000,sizeof(int));
+    
+    HS a[1000];
+    int n;
+    scanf("%d",&n); // chỉ đọc số còn \n lưu vào bộ nhớ đệm input//
+    getchar(); /*Đọc cái \n sau khi nhập, nếu không có dòng này thì
+    tí nữa đến fgets nó sẽ đọc cái \n trong bộ nhớ đệm và thành chuỗi rỗng */
+    for (int i = 0;i<n;i++)
+        nhap2(a+i);
+    for (int i = 0;i<n;i++)
+        in(*(a+i));
+    
+    return 0;
+}
